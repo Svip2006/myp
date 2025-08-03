@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Sheets Contact Form</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for a clean font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #3876BF;
+            --background-color: #f4f7f9;
+            --card-bg-color: #ffffff;
+            --text-color: #333333;
+            --label-color: #666666;
+            --border-color: #e0e0e0;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .contact {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+            position: relative;
+        }
+
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .contact-form-container, .contact-info {
+            background-color: var(--card-bg-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .contact-icon {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+
+        .contact-details h4 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .contact-details a, .contact-details p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--label-color);
+            text-decoration: none;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .contact-details a:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-size: 1.2rem;
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .social-btn:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 50%;
+            left: 1rem;
+            transform: translateY(-50%);
+            color: var(--label-color);
+            pointer-events: none;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #f9fafb;
+            transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: 0;
+            left: 0.5rem;
+            font-size: 0.75rem;
+            transform: translateY(-50%);
+            background-color: var(--card-bg-color);
+            padding: 0 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .form-group input:not(:focus):placeholder-shown,
+        .form-group textarea:not(:focus):placeholder-shown {
+            background-color: #ffffff;
+        }
+        
+        .form-group input[required], .form-group textarea[required] {
+            /* Force placeholder-shown for validation to work visually */
+            /* This is a hack, a real solution would be to use data attributes */
+            /* but for this simple form, this is okay */
+        }
+        
+        .form-group input[required]:valid, .form-group textarea[required]:valid {
+            border-color: var(--success-color);
+        }
+        
+        .form-group input[required]:invalid:focus, .form-group textarea[required]:invalid:focus {
+            border-color: var(--error-color);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            text-decoration: none;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary:disabled {
+            background-color: #a0a0a0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-primary .fas {
+            margin-right: 0.5rem;
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            display: none; /* Hidden by default */
+        }
+
+        .message-sending {
+            color: #ffffff;
+            background-color: #8c8c8c;
+        }
+        
+        .message-success {
+            color: #ffffff;
+            background-color: var(--success-color);
+        }
+
+        .message-error {
+            color: #ffffff;
+            background-color: var(--error-color);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .contact-content {
+                flex-direction: column;
+            }
+            .contact-form-container, .contact-info {
+                flex: none;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section id="contact" class="contact">
+  <div class="contact-bg">
+    <div class="container">
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="contact-content">
+        <div class="contact-form-container">
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <input type="text" id="name" name="name" placeholder=" " required>
+              <label for="name">Your Name</label>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" name="email" placeholder=" " required>
+              <label for="email">Your Email</label>
+            </div>
+            <div class="form-group">
+              <input type="text" id="subject" name="subject" placeholder=" " required>
+              <label for="subject">Subject</label>
+            </div>
+            <div class="form-group">
+              <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+              <label for="message">Your Message</label>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <i class="fas fa-paper-plane"></i>
+              Send Message
+            </button>
+            <!-- Feedback message area -->
+            <p id="responseMessage" class="form-message"></p>
+          </form>
+        </div>
+        
+        <div class="contact-info">
+          <h3>Get in Touch</h3>
+          <p>I'm always open to discussing new opportunities, exciting projects, or just having a chat about technology and data science!</p>
+          
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Email</h4>
+                <a href="mailto:seelamvamsisivaganesh@gmail.com">seelamvamsisivaganesh@gmail.com</a>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div class="contact-details">
+                <h4>WhatsApp</h4>
+                <a href="https://wa.me/919346147336" target="_blank">+91 9346147336</a>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Location</h4>
+                <p>Andhra Pradesh, India</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="contact-social">
+            <a href="https://www.linkedin.com/in/vamsi-/" target="_blank" class="social-btn">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/Svamsi2006" target="_blank" class="social-btn">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.instagram.com/__vamsi__2006/" target="_blank" class="social-btn">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+    // Get a reference to the form, submit button, and message element
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const responseMessage = document.getElementById('responseMessage');
+
+    // The Google Apps Script web app URL for the POST request
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxjlnEHHBQ3ENOr8O4MTcoKWxxTbdl8J_5UXFKmr-oIfW9gv-yZh71Mux3VJpAu-D85cg/exec';
+
+    /**
+     * Handles the form submission event.
+     * @param {Event} e The form submission event object.
+     */
+    form.addEventListener('submit', async function(e) {
+        // Prevent the default form submission behavior
+        e.preventDefault();
+
+        // Display a "Sending..." message and disable the button
+        showStatus('sending');
+
+        // Create a FormData object from the form
+        const formData = new FormData(form);
+
+        // Construct the JSON payload with a timestamp
+        const payload = {
+            timestamp: new Date().toISOString(), // Get current UTC timestamp
+            name: formData.get('name') || '',
+            email: formData.get('email') || '',
+            subject: formData.get('subject') || '',
+            message: formData.get('message') || ''
+        };
+        
+        try {
+            // Send the form data to the Google Apps Script using the fetch API
+            const response = await fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors', // Required for Google Apps Script to prevent CORS errors
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            // The 'no-cors' mode means we can't inspect the response status directly.
+            // We assume success and will clear the form.
+            showStatus('success');
+            form.reset(); // Clear form fields on successful submission
+            
+        } catch (error) {
+            console.error('Fetch error:', error);
+            showStatus('error');
+        } finally {
+            // Re-enable the submit button
+            submitBtn.disabled = false;
+        }
+    });
+    
+    /**
+     * Shows a status message to the user and updates button state.
+     * @param {string} type The type of message to display ('sending', 'success', 'error').
+     */
+    function showStatus(type) {
+        responseMessage.style.display = 'block';
+        responseMessage.className = 'form-message';
+        submitBtn.disabled = false;
+
+        switch (type) {
+            case 'sending':
+                responseMessage.textContent = 'Sending...';
+                responseMessage.classList.add('message-sending');
+                submitBtn.disabled = true;
+                break;
+            case 'success':
+                responseMessage.textContent = 'Message sent successfully!';
+                responseMessage.classList.add('message-success');
+                setTimeout(() => {
+                    responseMessage.style.display = 'none';
+                }, 3000); // Hide the success message after 3 seconds
+                break;
+            case 'error':
+                responseMessage.textContent = 'An error occurred. Please try again.';
+                responseMessage.classList.add('message-error');
+                break;
+            default:
+                break;
+        }
+    }
+</script>
+
+</body>
+</html>
